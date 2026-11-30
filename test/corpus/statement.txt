@@ -671,6 +671,7 @@ Compile-time statements
 $assert true && false : "%s", "message";
 $error "Foo %s", 1;
 $assert 0 > 1 : "Foo %s", 0.0002;
+const bool C = $feat(WIN32 & X86_64);
 
 
 --------------------------------------------------------------------------------
@@ -692,4 +693,15 @@ $assert 0 > 1 : "Foo %s", 0.0002;
       (integer_literal))
     (string_literal
       (string_content))
-    (real_literal)))
+    (real_literal))
+  (global_declaration
+    (const_declaration
+      (type
+        (base_type_name))
+      (const_ident)
+      (ct_expr
+        (binary_expr
+          (ident_expr
+            (const_ident))
+          (ident_expr
+            (const_ident)))))))

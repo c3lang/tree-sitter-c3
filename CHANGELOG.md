@@ -1,5 +1,8 @@
 # tree-sitter-c3 Changelog
 
+## 0.13.1
+- Fixed `$feat` parsing
+
 ## 0.13.0
 Grammar updates for C3 0.8.5.
 - Added `excuse_body`

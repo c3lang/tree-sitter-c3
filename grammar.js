@@ -1314,7 +1314,7 @@ export default grammar({
       seq('$defined', '(', commaSep($._decl_or_expr), ')'),
       // Deprecated >= 0.8.3
       seq('$feature', '(', $.const_ident, ')'),
-      seq('$feat', '(', $.const_ident, ')'),
+      seq('$feat', '(', commaSep($.expression), ')'),
     ),
 
     // Initializers
