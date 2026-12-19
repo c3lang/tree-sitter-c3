@@ -408,6 +408,7 @@ export default grammar({
       $.ct_include_stmt,
       $.ct_expand_stmt,
       $.ct_exec_stmt,
+      $.ct_featdef_stmt,
 
       $.struct_declaration,
       $.enum_declaration,
@@ -873,7 +874,7 @@ export default grammar({
 
     // Assert Statement
     // -------------------------
-    assert_stmt: $ => seq('assert', '(', commaSep1($.expression), ')', ';'),
+    assert_stmt: $ => seq('assert', '(', commaSepTrailing1($.expression), ')', ';'),
 
     // Declaration
     // -------------------------
@@ -1177,6 +1178,16 @@ export default grammar({
     // Compile Time Echo Statement
     // -------------------------
     ct_echo_stmt: $ => seq('$echo', $.expression, ';'),
+
+    // Compile Time Featdef Statement
+    // -------------------------
+    ct_featdef_stmt: $ => seq(
+      optional($.doc_comment),
+      '$featdef',
+      $.const_ident,
+      optional($._assign_right_expr),
+      ';'
+    ),
 
     // Compile Time If Statement
     // -------------------------
@@ -1603,7 +1614,7 @@ export default grammar({
       'double',
       'float16',
       'bfloat',
-      'float128',
+      'float128', // Removed in 0.8.7
       'iptr',
       'uptr',
       'sz',

@@ -1,5 +1,10 @@
 # tree-sitter-c3 Changelog
 
+## 0.13.2
+Grammar updates for C3 0.8.7.
+- Support `$featdef`
+- Support trailing comma for `assert`
+
 ## 0.13.1
 - Fixed `$feat` parsing
 
