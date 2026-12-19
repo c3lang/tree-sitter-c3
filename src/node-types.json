@@ -1658,6 +1658,36 @@
     }
   },
   {
+    "type": "ct_featdef_stmt",
+    "named": true,
+    "fields": {
+      "right": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "expression",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "const_ident",
+          "named": true
+        },
+        {
+          "type": "doc_comment",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "ct_for_cond",
     "named": true,
     "fields": {
@@ -4542,6 +4572,10 @@
           "named": true
         },
         {
+          "type": "ct_featdef_stmt",
+          "named": true
+        },
+        {
           "type": "ct_include_stmt",
           "named": true
         },
@@ -5472,6 +5506,10 @@
   },
   {
     "type": "$feat",
+    "named": false
+  },
+  {
+    "type": "$featdef",
     "named": false
   },
   {

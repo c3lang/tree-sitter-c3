@@ -2060,7 +2060,7 @@ async function Module2(moduleArg = {}) {
       newDSO("__main__", 0, wasmImports);
     }
   };
-  var ___heap_base = 82240;
+  var ___heap_base = 82320;
   var alignMemory = /* @__PURE__ */ __name((size, alignment) => Math.ceil(size / alignment) * alignment, "alignMemory");
   var getMemory = /* @__PURE__ */ __name((size) => {
     if (runtimeInitialized) {
@@ -2625,12 +2625,12 @@ async function Module2(moduleArg = {}) {
     "value": "i32",
     "mutable": false
   }, 1024);
-  var ___stack_high = 82240;
-  var ___stack_low = 16704;
+  var ___stack_high = 82320;
+  var ___stack_low = 16784;
   var ___stack_pointer = new WebAssembly.Global({
     "value": "i32",
     "mutable": true
-  }, 82240);
+  }, 82320);
   var ___table_base = new WebAssembly.Global({
     "value": "i32",
     "mutable": false
@@ -3525,7 +3525,7 @@ function parseAnyOfPredicate(steps, index, operator, textPredicates) {
       if (c.name === captureName) nodes.push(c.node.text);
     }
     if (nodes.length === 0) return !isPositive;
-    return nodes.every((text) => values.includes(text)) === isPositive;
+    return nodes.every((text) => values.includes(text) === isPositive);
   });
 }
 __name(parseAnyOfPredicate, "parseAnyOfPredicate");
